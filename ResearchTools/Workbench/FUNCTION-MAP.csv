@@ -1,0 +1,35 @@
+address,proposed_name,subsystem,confidence,structures,evidence
+0081b789,PE entry point,initialization,verified,,REA PE header and procedure inventory
+004745c0,Steam and archive initialization,initialization,verified,,SteamAPI_Init import and archive path references
+00474b80,Engine shutdown,initialization,verified,gm::LOADER,SteamAPI_Shutdown and common resource teardown calls
+00426590,Frame update and physics dispatch,game-loop,inferred,,Direct calls into physics and network update paths
+0040aa50,Start deferred common resource load,resources,verified,Common resource slot,Instruction listing and load Lua registration
+0040aaa0,Load common resource synchronously,resources,verified,Common resource slot,REA dossier and direct instruction trace
+0040acc0,Update common resource slots,resources,verified,Common resource slot; gm::GameEventManager,Direct slot polling and event dispatch listing
+0040ad70,Poll common resource slot,resources,verified,Common resource slot; gm::GameEventManager,Decoded load and unload state transitions
+00469cd0,Queue scene request,scenes,verified,gm::LOADER,Seeded vtable entry and direct instructions
+00469f90,Advance queued scene request,scenes,verified,gm::LOADER,Seeded vtable entry and direct instructions
+0062d730,Lua LoadScene wrapper,lua,verified,gm::LOADER,Binding registration and seeded entry
+0062dab0,Lua GetSBFLoader wrapper,lua,verified,SBF_LOADER_FAST,Binding registration and seeded entry
+006ece70,Register native Lua binding,lua,verified,,Shared call sites and literal binding names
+00423880,Level mesh processing,rendering,inferred,game::LevelMesh,Type string reference and resource pointer arithmetic
+00429000,Texture resource processing,rendering,inferred,,Textures path references in executable
+0079d1f0,Sound bank processing,audio,inferred,sound::engine::SoundBank,Type name and FMOD import evidence
+00420370,Physics dispatch helper,physics,inferred,,Muse Phase 2 and call graph
+0041fe90,Physics substep coordinator,physics,inferred,,Muse Phase 2 and call graph
+0056e520,Havok simulation path,physics,inferred,,Muse Phase 2 and call graph
+0056e8c0,Havok simulation sibling,physics,inferred,,Muse Phase 2 and call graph
+00498810,Vehicle property dispatcher,vehicles,verified,,Calls to wheel and suspension parameter handlers
+00498e70,Suspension property parser,vehicles,verified,Wheel property record,Direct instructions and property string references
+00498cb0,Wheel property parser,vehicles,verified,Wheel property record,Verified 0x28 record stride and slip angle conversion
+004ac980,WaterRing cleanup,rendering,verified,,Muse Phase 2 type and cleanup call evidence
+00433ea0,Lobby state reset,networking,verified,net::lobby::LobbyMng,REA capture of two zero stores
+00433f60,Active lobby accessor,networking,verified,net::lobby::LobbyMng,Read of receiver offset 0x20
+004341e0,Transfer lobby connections,networking,verified,net::lobby::LobbyMng; sc2net::Manager,REA dossier and Lua registration chain
+00436660,Release host load barrier,networking,verified,sc2net::Manager; RpcGameController,Peer load generation comparisons and event dispatch
+00436970,Install race connection records,networking,verified,sc2net::Manager; RpcGameController,Role dispatch and connection record initialization
+004360b0,Receive client loaded signal,networking,verified,RpcGameController,Native method table and seeded handler
+00436110,Receive all machines loaded signal,networking,verified,RpcGameController; gm::GameEventManager,Native method table and seeded handler
+0061dbf0,Lua connection handoff wrapper,networking,verified,net::lobby::LobbyMng,Registration and call to 004341e0
+0061e590,Register multiplayer Lua API,networking,verified,net::lobby::LobbyMng,Observed native binding registrations
+00696280,SimplePagingLobby constructor candidate,networking,inferred,net::lobby::SimplePagingLobby,RTTI and vtable installation

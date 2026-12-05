@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "target": {
+    "platform": "Windows x86 PE",
+    "preferred_image_base": "0x00400000",
+    "sha256": "b526ee04bbbab208ea19af43e9b2a3150dc9daca205e6699a69a75c33fb8df1a"
+  },
+  "value_encoding": {
+    "when_scalar": "f!%f",
+    "storage": "IEEE-754 binary32",
+    "vehicle_source": "Native property dispatch at 0x00498810. The exact on-disk source and baseline values for these native properties are unresolved."
+  },
+  "paths": {
+    "dispatcher": "0x00498810",
+    "axle_callsite": "0x00498B4E",
+    "axle_handler": "0x00498E70",
+    "wheel_callsite": "0x00498AD1",
+    "wheel_handler": "0x00498CB0",
+    "configuration_stem": "The archived PC _tbl_cars.lua is a vehicle catalog. Its ratings and mesh names are separate from the native physics property values."
+  },
+  "axle_handler_abi_evidence": {
+    "EAX": "context with pointers at offsets 0x1c and 0x34",
+    "ECX": "property name pointer",
+    "stack_arguments": ["selector", "value string pointer", "scale as binary32"],
+    "caller_stack_cleanup_bytes": 12,
+    "return_consumed": "AL",
+    "scale_source": "*pointer(dispatcher receiver + 0x34)",
+    "context_source": "pointer(dispatcher receiver + 0x70)",
+    "status": "observed at direct callsite and function entry"
+  },
+  "layout": {
+    "records_owner": "pointer(context + 0x1c)",
+    "simulation_owner": "pointer(context + 0x34)",
+    "record_count": {"owner_offset": "0x20", "storage": "signed byte", "role": "loop bound"},
+    "wheel_records": {"pointer_offset": "0x8c", "stride": "0x28", "selector_offset": "0x24", "selector_storage": "signed byte"},
+    "spatial_records": {"pointer_offset": "0x08", "stride": "0x30", "owner": "simulation_owner"},
+    "spring_records": {"pointer_offset": "0x14", "stride": "0x0c", "owner": "simulation_owner"},
+    "status": "observed x86 relative layout",
+    "notes": "The record index and selector are distinct. The axle handler updates matching slots in the wheel-indexed loop. These offsets are not x64 offsets and do not establish whole class layouts."
+  },
+  "constants": {
+    "reciprocal_numerator": {"address": "0x0096312C", "value": 1.0, "bits": "0x3f800000"},
+    "wheel_friction_secondary_multiplier": {"address": "0x00963198", "value": 2.0, "bits": "0x40000000"},
+    "slip_angle_multiplier": {"address": "0x0096FCF0", "value": 0.01745329238474369, "bits": "0x3c8efa35"}
+  },
+  "initialization_evidence": {
+    "function": "0x004AA200",
+    "lookup_chain": ["0x006E7450", "0x006E7020", "0x0075A910"],
+    "indexed_value_reader": "0x007C3F40",
+    "lookup_input": "Native configuration records addressed by property name and selector. The archive member or producer that supplies those records is unresolved.",
+    "fallback_scale": {"address": "0x0096312C", "value": 1.0, "bits": "0x3f800000"},
+    "fallback_strength": {"address": "0x0096FD30", "value": 50.0, "bits": "0x42480000"},
+    "fallback_damping": {"address": "0x0096322C", "value": 3.0, "bits": "0x40400000"},
+    "fallback_condition": "A property lookup returns no value. These numbers are not per-vehicle defaults or SI values.",
+    "spring_transforms": [
+      {"offset": "0x00", "operation": "divide_by_scale", "input": "strength"},
+      {"offset": "0x04", "operation": "divide_by_scale", "input": "damping"},
+      {"offset": "0x08", "operation": "divide_by_scale", "input": "damping"}
+    ],
+    "spatial_inputs": {
+      "source_array_pointer_offset": "0x08",
+      "source_stride": "0x50",
+      "observed_copies": [
+        {"source_offset": "0x28", "destination_offset": "0x20"},
+        {"source_offset": "0x34", "destination_offset": "0x04"}
+      ],
+      "status": "Observed record copies in the initializer. Input asset provenance and physical units unresolved."
+    },
+    "in_place_scale_update": "0x00493920 applies the scale ratio to spatial records and its reciprocal to all three existing spring fields."
+  },
+  "parameters": [
+    {
+      "key": "axlesHardPointsY",
+      "array": "spatial_records",
+      "fields": [{"offset": "0x04", "operation": "multiply_by_scale", "store": "0x00498F0B"}],
+      "unit_family": "length",
+      "source_unit": null,
+      "stored_unit": null,
+      "status": "store and transform confirmed, absolute units unresolved"
+    },
+    {
+      "key": "axlesSuspensionLengths",
+      "array": "spatial_records",
+      "fields": [{"offset": "0x20", "operation": "multiply_by_scale", "store": "0x00498FAB"}],
+      "unit_family": "length",
+      "source_unit": null,
+      "stored_unit": null,
+      "status": "store and transform confirmed, absolute units unresolved"
+    },
+    {
+      "key": "axlesSpringsStrength",
+      "array": "spring_records",
+      "fields": [{"offset": "0x00", "operation": "divide_by_scale", "store": "0x0049902B"}],
+      "unit_family": "stiffness",
+      "source_unit": null,
+      "stored_unit": null,
+      "status": "store and transform confirmed, SI interpretation unresolved"
+    },
+    {
+      "key": "axlesSpringsDampingCompressionRelaxation",
+      "array": "spring_records",
+      "fields": [
+        {"offset": "0x04", "operation": "multiply_by_reciprocal_scale", "store": "0x004990C5"},
+        {"offset": "0x08", "operation": "multiply_by_reciprocal_scale", "store": "0x004990E6"}
+      ],
+      "unit_family": "damping",
+      "source_unit": null,
+      "stored_unit": null,
+      "status": "both stores confirmed, both parses take the same source string and scalar format; field names and physical units unresolved"
+    },
+    {
+      "key": "wheelsFriction",
+      "array": "wheel_records",
+      "fields": [{"offset": "0x0c", "operation": "identity"}, {"offset": "0x14", "operation": "multiply_by_two"}],
+      "status": "sibling handler pseudocode and PE constant"
+    },
+    {
+      "key": "wheelsViscosityFriction",
+      "array": "wheel_records",
+      "fields": [{"offset": "0x10", "operation": "identity"}],
+      "status": "sibling handler pseudocode, units unresolved"
+    },
+    {
+      "key": "wheelsSlipAngle",
+      "array": "wheel_records",
+      "fields": [{"offset": "0x18", "operation": "multiply_by_slip_angle_constant"}],
+      "source_unit": "degree",
+      "stored_unit": "radian",
+      "status": "conversion inferred from the verified binary32 pi/180 constant"
+    }
+  ],
+  "simulation_usage": "Use only the observed transforms as references for an independent model. Establish explicit units and calibration before using measured or guessed values. Results have not been compared with original game runtime physics."
+}
