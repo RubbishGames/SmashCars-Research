@@ -2,6 +2,25 @@
 
 The addresses here are preferred virtual addresses in the unpacked Windows x86 build identified in [Phase 1](FINDINGS.md). The PC evidence uses that binary and a hash-verified backup of the stock Lua archive where indicated. PS3 observations come from the local `NPEB00119` content archives. Cross-platform executable layouts have not been established.
 
+## Windows subsystem dependencies
+
+```mermaid
+flowchart TD
+    Init["Steam and archive initialization"] --> Resources["Archive resource loader"]
+    Lua["Native Lua bindings"] --> Scenes["Deferred scene loader"]
+    Lua --> Resources
+    Resources --> Events["Common resource completion events"]
+    Scenes --> Objects["Scene objects and tracks"]
+    Events --> Vehicles["Vehicle and controller setup"]
+    Objects --> Geometry["Level mesh and material resources"]
+    Objects --> Collision["Havok collision packfiles"]
+    Vehicles --> Physics["Wheel and suspension property handlers"]
+    Lua --> Lobby["Lobby manager and connection handoff"]
+    Lobby --> Race["Peer load barrier and race events"]
+```
+
+The unpacked PE debug record names `game_master_win32.pdb` with GUID `743874e4-fcf5-42e0-af8f-bf58911d801a` and age 9. The local function and type catalog uses executable and REA evidence. PDB availability remains unverified.
+
 | Subsystem | Confirmed evidence | Open questions |
 | --- | --- | --- |
 | Scene loading and unloading | The PC Lua bindings reach a deferred scene request on `gm::LOADER` and a separate 64-slot common-resource loader. The stock PC M01 script requests `common/mediterranean.sbf` through the deferred common-resource path. The common loader sends completion events through `gm::GameEventManager`. | Runtime scheduling and resource ownership. See [Windows scene and common-resource loading](#windows-scene-and-common-resource-loading). |

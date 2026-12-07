@@ -1,5 +1,7 @@
 # Initial research findings
 
+> Historical baseline. See the [latest status](../../RESEARCH-STATUS.md) and [PS3 executable analysis](../../PS3/ELF-ANALYSIS.md) for subsequent script/ELF analysis and activation-store evidence.
+
 ## Windows evidence
 
 Source is `SmashCars.exe.unpacked.exe`, a 32-bit Windows PE at image base `0x00400000`. The inspected file's SHA-256 is `b526ee04bbbab208ea19af43e9b2a3150dc9daca205e6699a69a75c33fb8df1a`. Addresses below apply to that build.

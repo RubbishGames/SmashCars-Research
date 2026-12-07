@@ -24,3 +24,9 @@ Present PS3-only identifiers in this binary comparison: SimplePagingLobbyPSN, Ps
 Original source filename references include SimplePagingLobby_ps3.cpp, lobbyMng.cpp, Ps3Udpp2p.cpp, SlaveReliableDelivery.cpp, OutTrafficShaper.cpp, ntSynchronizer.cpp, rpcManager.cpp, rpcBuffer.cpp, Manager.cpp and WaterImporter.cpp.
 
 Full ELF function inventory, native renderer and physics comparison, PS3 scene format, DLC-specific code identification and detailed transport framing remain unresolved.
+
+## December 7 coverage update
+
+The supplied REA/Ghidra research update reports 28,666 PPU procedures, of which 28,609 have successful pseudocode exports. The remaining 57 comprise 56 deadlines and one overlapping-varnode error; all have instruction listings. Five SPU executables yielded 478 exported procedures, subject to instruction-decode warnings. See [coverage, descriptor/TOC caveats and tool details](../ResearchTools/Workbench/RESEARCH-STATUS.md).
+
+Additional native targets: searchRandomRooms handler 0x0042D918 → thunk 0x004DF4F0 → worker 0x0015D080; setBasicAttributes handler 0x0042D850 → thunk 0x004DF4E0 → worker 0x0015D8F0. See [binding evidence](../ResearchTools/Workbench/NETWORKING.md) and [function map](../ResearchTools/Workbench/FUNCTION-MAP-PS3.csv). This supersedes the earlier statement that the full function inventory is pending, without changing the earlier activation-store evidence or claiming live network validation.

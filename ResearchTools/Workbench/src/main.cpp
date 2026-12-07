@@ -122,6 +122,7 @@ constexpr auto usage = R"(Usage:
   smash_research index DATABASE EXPORT_DIR [--instructions CSV] [--rtti FILE]
   smash_research stats DATABASE
   smash_research find DATABASE NAME_OR_ADDRESS
+  smash_research catalog DATABASE SUBSYSTEM_STRUCTURE_OR_CONFIDENCE
   smash_research strings DATABASE TEXT
   smash_research rtti DATABASE TYPE_OR_ID
   smash_research show DATABASE ADDRESS
@@ -265,6 +266,7 @@ int wmain(int argc, wchar_t* argv[])
             if (query.empty()) throw std::invalid_argument("Search text or address is empty");
             const research::Evidence db(input);
             if (command == L"find") db.find(query, std::cout);
+            else if (command == L"catalog") db.catalog(query, std::cout);
             else if (command == L"strings") db.strings(query, std::cout);
             else if (command == L"rtti") db.rtti(query, std::cout);
             else if (command == L"show") db.show(query, std::cout);

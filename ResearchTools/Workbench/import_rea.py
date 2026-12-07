@@ -4,6 +4,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import re
 import sqlite3
 import tempfile
@@ -108,7 +109,6 @@ def build(args):
     if args.output.exists():
         raise FileExistsError(f'Database already exists: {args.output}')
     fd, temp = tempfile.mkstemp(prefix='.rea-', suffix='.sqlite', dir=args.output.parent)
-    import os
     os.close(fd)
     stage = Path(temp)
     try:

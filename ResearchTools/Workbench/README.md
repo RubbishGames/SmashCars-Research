@@ -23,7 +23,7 @@ Use the supplied script with the existing analyzed project. It defaults to the n
 ~~~powershell
 New-Item -ItemType Directory -Path .\local -Force | Out-Null
 .\ghidra\Export-InstructionEvidence.ps1 `
-  -GhidraRoot '<USERPROFILE>\Downloads\ghidra_12.2_PUBLIC_20261016\ghidra_12.2_PUBLIC' `
+  -GhidraRoot 'C:\Tools\ghidra_12.2_PUBLIC' `
   -JavaExe 'C:\Program Files\Java\jdk-27.0.1.0.2\bin\java.exe' `
   -ProjectDirectory ..\SmashCars-Ghidra -OutputCsv .\local\instructions.csv
 ~~~
@@ -49,6 +49,8 @@ The batch output directory is `local/rea-whole-game/pc-decompilation`. Use its `
 
 A supplemental REA pass wrote all 16 assembly-confirmed entry points absent from the main inventory to `local/rea-whole-game/pc-confirmed-entry-points`. The separate directory preserves its seeded analysis profile. `pc-confirmed-function-seeds.tsv` records the candidate addresses and supplied research labels. The labels describe the evidence from earlier passes.
 
+`local/smashcars-rea.sqlite` combines the automatic and seeded exports with the existing instruction, string, call and RTTI evidence. `import_rea.py` builds this database from both exported ZIPs, a legacy database, the matching executable and [FUNCTION-MAP.csv](FUNCTION-MAP.csv). Supply optional `--dossier` arguments for REA references. The importer verifies the executable, index, member hashes, function coverage and database integrity before publishing the output.
+
 The PS3 version is a reference for verified PC gaps. The current multiplayer comparison covers the PS3 lobby entry behavior and dedicated multiplayer scene assets alongside the PC menu route, lobby activation stub and PC archive inventory. See [Windows multiplayer and the PS3 reference](PHASES-4-6.md#windows-multiplayer-and-the-ps3-reference).
 
 ## Query the workbench
@@ -57,13 +59,14 @@ The PS3 version is a reference for verified PC gaps. The current multiplayer com
 & $research stats $db
 & $research find $db 'suspension'
 & $research find $db 0x0061C7D0
+& $research catalog .\local\smashcars-rea.sqlite 'collision'
 & $research strings $db 'searchRandomRooms'
 & $research rtti $db 'LevelMesh'
 & $research show $db 0x0061C7D0
 & $research asm $db 0x00433EA0
 & $research diagnose $db 0x004341E0
 & $research resource (Join-Path $pc 'Geometry.ga') 'm01'
-$ps3 = '<RPCS3_GAME_DIR>/NPEB00119/USRDIR'
+$ps3 = 'C:\LocalResearch\RPCS3\dev_hdd0\game\NPEB00119\USRDIR'
 & $research resource (Join-Path $ps3 'Geometry.ga') 'm01'
 & $research resource (Join-Path $ps3 'EBOOT.BIN')
 ~~~
@@ -92,6 +95,6 @@ See [audio, rendering, room lifecycle and custom route compilation](PHASES-4-6.m
 
 `show` displays the Ghidra listing signature and supplied research label alongside pseudocode and recorded references. `asm` prints the decoded instruction evidence when available. `diagnose` lists mnemonics, unindexed call targets and review candidates such as computed transfers, x87, SIMD and segmented-memory operands. These checks describe evidence coverage. They do not run instructions, establish an ABI or certify translation support. Ghidra may omit indirect targets or infer incomplete function boundaries.
 
-`resource` classifies the initial header and inventories supported jkGA v5 directories, declared output sizes and packet flags. The Phase 2 asset commands decode bounded archive entries in memory. Directory and packet checks were informed by the existing recomp diagnostics and Track Studio archive reader. PS3 executable analysis remains header-only.
+`resource` classifies the initial header and inventories supported jkGA v5 directories, declared output sizes and packet flags. The Phase 2 asset commands decode bounded archive entries in memory. Directory and packet checks were informed by the existing recomp diagnostics and Track Studio archive reader. For PS3 native analysis, REA requires the PowerPC ELF, which is distinct from the installed SELF container.
 
 See [research findings](FINDINGS.md) for the evidence, open questions and observed archive differences.

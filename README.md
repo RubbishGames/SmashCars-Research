@@ -1,10 +1,12 @@
 # Smash Cars Research
 
-Private, research-only knowledge base for the PC and PS3 builds of Smash Cars. This repository contains original analysis, factual format descriptions, function indexes and independently written research tools. It does not contain game assets, executables, raw decompiled function bodies, or applications/mods.
+Research-only knowledge base for the PC and PS3 builds of Smash Cars. This repository contains original analysis, factual format descriptions, function indexes and independently written research tools. It does not contain game assets, executables, raw decompiled function bodies, or applications/mods.
 
 ## Start here
 
-- [Research status](RESEARCH-STATUS.md)
+- [Research status — December 7, 2026](RESEARCH-STATUS.md)
+- [Latest PS3 PPU/SPU coverage](ResearchTools/Workbench/RESEARCH-STATUS.md) and [native lobby research](ResearchTools/Workbench/NETWORKING.md)
+- [December 7 workbench changelog](ResearchTools/Workbench/CHANGELOG.md)
 - [PC executable analysis](PC/PE-ANALYSIS.md)
 - [PS3 executable findings](PS3/ELF-ANALYSIS.md)
 - [Platform comparison](PlatformComparison/PC-PS3.md)
@@ -28,5 +30,6 @@ Original files are neither required for browsing the research nor distributed. F
 - Muse TrackEngine Phase 1 and Phase 2: dated December 4, 2026.
 - Codex SmashCars-Research workbench and REA reports: December 5, 2026; direct portable C++ tests repeated in ChatGPT.
 - ChatGPT PS3 PowerPC ELF inspection: December 5, 2026; observed Lua descriptor and branch addresses documented separately.
+- Codex updated workbench, December 7, 2026: PS3 PPU/SPU export inventory, native lobby tracing and new catalog command; reported local tests distinguished from portable tests rerun here.
 
 This is independent community research, not original studio source code, and no licence to the original game is asserted.

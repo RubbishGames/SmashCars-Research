@@ -28,7 +28,7 @@ The native C++20 library is available as `SmashCars::Assets`. It uses standard l
 Add this project as a CMake subdirectory with `EXCLUDE_FROM_ALL` and link the native editor target to `SmashCars::Assets`.
 
 ~~~cmake
-add_subdirectory("C:/Users/lilie/Documents/ChatGPT/RC/SmashCars-Research" smashcars-research EXCLUDE_FROM_ALL)
+add_subdirectory("C:/LocalResearch/SmashCars-Research" smashcars-research EXCLUDE_FROM_ALL)
 target_link_libraries(TrackStudio PRIVATE SmashCars::Assets)
 ~~~
 

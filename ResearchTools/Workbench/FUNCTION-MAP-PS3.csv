@@ -1,0 +1,12 @@
+address,proposed_name,subsystem,confidence,structures,evidence
+00010240,PPU startup code,initialization,verified,32-bit PPU descriptor,ELF entry descriptor 0x00ab01e0 supplies entry and TOC
+0015d080,Search for lobby rooms,networking,verified,SimplePagingLobby,Direct call via 0x004df4f0 from the verified Lua handler
+0015d8f0,Apply lobby attributes,networking,verified,SimplePagingLobby,Direct call via 0x004df4e0 from the verified Lua handler
+00162ab0,Transfer lobby connections,networking,verified,LobbyMng,Direct call via 0x004df440 from the verified Lua handoff handler
+0042be70,Register lobby Lua type names,lua,verified,SimplePagingLobby; LobbyMng,Native references to both type name strings
+0042bf98,Dispatch lobby Lua methods,lua,verified,SimplePagingLobby,Name hashes and verified descriptor pairs
+0042cbe0,Produce Lua lobby object,lua,inferred,LobbyMng,Manager pointer check and Lua value construction
+0042d218,Handle passConnexionsToManager,networking,verified,LobbyMng,Paired Lua name slot and PPU descriptor
+0042d850,Handle setBasicAttributes,networking,verified,SimplePagingLobby,Paired Lua name slot and PPU descriptor
+0042d918,Handle searchRandomRooms,networking,verified,SimplePagingLobby,Paired Lua name slot and PPU descriptor
+0042e248,Dispatch lobby-manager Lua methods,lua,verified,LobbyMng,Name hash and verified passConnexionsToManager descriptor

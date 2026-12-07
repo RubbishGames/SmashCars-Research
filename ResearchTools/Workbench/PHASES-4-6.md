@@ -1,5 +1,7 @@
 # Phases 4–6
 
+> Historical phase notes. Subsequent [PS3 executable tracing](../../PS3/ELF-ANALYSIS.md) and [December 7 lobby findings](NETWORKING.md) supersede statements that the executable only exists as an SCE container or that its activation assignment is unresolved.
+
 ## Phase 4 — Audio and texture previews
 
 The native asset library now reads channel count and sample rate from a complete PC Vorbis identification packet. The existing PS3 MSFC reader reports the raw coding, channel and rate fields plus the bounded payload length. Audio samples, sound-bank tables and middleware behavior remain outside these readers.
